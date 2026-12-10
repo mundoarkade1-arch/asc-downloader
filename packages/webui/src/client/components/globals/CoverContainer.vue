@@ -26,12 +26,12 @@ defineProps<Props>();
 			role="button"
 			aria-label="download"
 			:data-link="link"
-			class="download_overlay hover:bg-primary absolute rounded-full border-0 bg-black p-0 text-center opacity-0"
+			class="download_overlay hover:bg-primary hover:text-on-primary absolute rounded-full border-0 bg-black text-white p-0 text-center opacity-0"
 			tabindex="0"
 			v-bind="$attrs"
 		>
 			<i
-				class="material-icons cursor-pointer text-white"
+				class="material-icons cursor-pointer"
 				:title="t('globals.download_hint')"
 				>get_app</i
 			>

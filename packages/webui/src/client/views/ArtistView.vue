@@ -105,7 +105,7 @@ const sortedData = computed(() => {
 			<h1 class="m-0">{{ state.artistName }}</h1>
 
 			<div
-				class="bg-primary text-grayscale-870 ml-auto grid h-16 w-16 cursor-pointer place-items-center rounded-full"
+				class="bg-primary text-on-primary ml-auto grid h-16 w-16 cursor-pointer place-items-center rounded-full"
 				aria-label="download"
 				role="button"
 				:data-cm-link="downloadLink"

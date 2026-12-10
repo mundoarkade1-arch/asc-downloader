@@ -19,7 +19,8 @@ export default {
 					900: "hsl(0, 0%, 90%)",
 					930: "hsl(0, 0%, 93%)", // Remove maybe
 				},
-				primary: "hsl(210, 100%, 52%)",
+				primary: "rgb(var(--primary-rgb) / <alpha-value>)",
+				"on-primary": "var(--primary-text)",
 				background: {
 					main: "var(--main-background)",
 					secondary: "var(--secondary-background)",

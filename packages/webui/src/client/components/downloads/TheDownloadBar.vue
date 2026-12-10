@@ -409,7 +409,7 @@ onUnmounted(() => {
 		aria-label="Open downloads"
 		@click="toggleMobileDownloads"
 	>
-		<i class="material-icons text-2xl text-white">download</i>
+		<i class="material-icons text-on-primary text-2xl">download</i>
 		<span
 			v-if="queueCount > 0"
 			class="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-xs text-white"

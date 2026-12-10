@@ -17,12 +17,14 @@
 	--toast-secondary: hsla(240, 12%, 16%, 0.15);
 	--toast-text: hsla(0, 0%, 100%, 0.85);
 
-	--primary-color: hsl(210, 100%, 52%); /* will remove variable */
-	--primary-text: theme("colors.grayscale.870"); /* will remove variable */
+	--primary-rgb: 184 255 59; /* verde-limão do ASC Downloader (#B8FF3B) */
+	--primary-color: rgb(var(--primary-rgb));
+	--primary-text: hsl(220, 15%, 5%); /* texto escuro em cima do verde */
 	--secondary-color: hsl(46, 100%, 57%); /* will remove variable */
 }
 
 :root[data-theme="light"] {
+	--primary-rgb: 77 124 15; /* verde mais escuro para ler sobre fundo branco */
 	--main-background: theme("colors.white");
 	--secondary-background: theme("colors.grayscale.930");
 	--foreground: theme("colors.grayscale.200");
@@ -96,7 +98,7 @@
 		opacity: 1;
 		border-width: 0;
 		background-color: var(--primary-color);
-		background-image: url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' height='18' viewBox='3 3 18 18' width='18'%3E%3Cpath fill='%23ffffff' d='M 10,17 5,12 6.41,10.59 10,14.17 17.59,6.58 19,8 Z'/%3E%3Cpath d='M0 0h24v24H0z' fill='none'/%3E%3C/svg%3E");
+		background-image: url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' height='18' viewBox='3 3 18 18' width='18'%3E%3Cpath fill='%230b0c0f' d='M 10,17 5,12 6.41,10.59 10,14.17 17.59,6.58 19,8 Z'/%3E%3Cpath d='M0 0h24v24H0z' fill='none'/%3E%3C/svg%3E");
 		background-position: center center;
 		padding: 9px;
 		color: var(--primary-text);
@@ -140,7 +142,7 @@
 	}
 
 	.btn-primary {
-		@apply bg-primary;
+		@apply bg-primary text-on-primary;
 	}
 	.btn-flat {
 		background-color: rgba(0, 0, 0, 0);
@@ -148,7 +150,7 @@
 	}
 
 	.btn-primary:hover {
-		@apply border-foreground bg-blue-600;
+		@apply border-foreground bg-primary/80;
 	}
 
 	/* Section tabs */
@@ -243,6 +245,7 @@
 	.tag {
 		padding: 3px;
 		background-color: var(--primary-color);
+		color: var(--primary-text);
 		font-size: 10px;
 		border-radius: 3px;
 	}

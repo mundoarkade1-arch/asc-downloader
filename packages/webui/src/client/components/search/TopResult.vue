@@ -71,7 +71,7 @@ const fansNumber = computed(() => {
 		<p class="secondary-text mb-3 text-center">
 			{{ fansNumber }}
 		</p>
-		<span class="bg-primary rounded-xl p-1 px-2 text-center text-xs capitalize">
+		<span class="bg-primary text-on-primary rounded-xl p-1 px-2 text-center text-xs capitalize">
 			{{ t(`globals.listTabs.${info.type}`, 1) }}
 		</span>
 	</div>
