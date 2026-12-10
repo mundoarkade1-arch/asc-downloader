@@ -53,7 +53,7 @@ function handleNavClick() {
 		>
 			<img
 				src="@/assets/deemix-icon.svg?url"
-				alt="deemix-icon"
+				alt="ASC Downloader"
 				class="mx-auto"
 				:class="{
 					'my-2 w-14': hasSlimSidebar,
