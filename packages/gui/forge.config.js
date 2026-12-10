@@ -31,6 +31,7 @@ export default {
 			config: {
 				options: {
 					name: "asc-downloader",
+					bin: "asc-downloader",
 					productName: "ASC Downloader",
 					section: "sound",
 					icon: "./build/icon.ico",
