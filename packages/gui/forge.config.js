@@ -20,7 +20,12 @@ export default {
 	makers: [
 		{
 			name: "@electron-forge/maker-squirrel",
-			config: {},
+			// ID próprio no Windows: sem isso o instalador vira "update" do deemix_gui
+			config: {
+				name: "asc_downloader",
+				setupExe: "ASC-Downloader-Setup.exe",
+				setupIcon: "./build/icon.ico",
+			},
 		},
 		{
 			name: "@electron-forge/maker-zip",
