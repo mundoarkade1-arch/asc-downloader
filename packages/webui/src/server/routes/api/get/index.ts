@@ -1,4 +1,5 @@
 import connect from "./connect.js";
+import externalStatus from "./externalStatus.js";
 import analyzeLink from "./analyzeLink.js";
 import getHome from "./getHome.js";
 import getCharts from "./getCharts.js";
@@ -40,4 +41,5 @@ export default [
 	getQueue,
 	spotifyStatus,
 	checkForUpdates,
+	externalStatus,
 ];

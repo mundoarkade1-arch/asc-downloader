@@ -16,6 +16,7 @@ import { hideBin } from "yargs/helpers";
 import { normalizePort } from "./helpers/port.js";
 import { getErrorCb, getListeningCb } from "./helpers/server-callbacks.js";
 import { registerApis } from "./routes/api/register.js";
+import { externalCors } from "./helpers/externalCors.js";
 import indexRouter from "./routes/index.js";
 import type { Arguments } from "./types.js";
 import { registerWebsocket } from "./websocket/index.js";
@@ -59,6 +60,7 @@ const listener: Listener = {
 const deemixApp = new DeemixApp(listener);
 
 /* === Middlewares === */
+app.use(externalCors);
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
