@@ -27,11 +27,17 @@ const handler: ApiHandler["handler"] = async (req, res) => {
 		return;
 	}
 
+	// Nome da pasta da playlist: só o nome, sem caminho.
+	const folder =
+		typeof req.body.folder === "string"
+			? req.body.folder.replace(/[\\/:*?"<>|]/g, "_").replace(/^\.+/, "").trim().slice(0, 100)
+			: "";
+
 	const deemix = req.app.get("deemix");
 	const bitrate = Number(deemix.getSettings().settings.maxBitrate);
 
 	try {
-		await deemix.addToQueue(dz, urls, bitrate);
+		await deemix.addToQueue(dz, urls, bitrate, false, folder || undefined);
 	} catch (e: any) {
 		logger.error(e);
 		res.send({ result: false, errid: e.name ?? "Error" });

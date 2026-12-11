@@ -20,7 +20,7 @@ import {
 import { Deezer, setDeezerCacheDir } from "deezer-sdk";
 import fs from "fs";
 import got, { type Response as GotResponse } from "got";
-import { sep } from "path";
+import { join, sep } from "path";
 import { v4 as uuidv4 } from "uuid";
 
 // Constants
@@ -35,6 +35,8 @@ type DeezerAvailable = "yes" | "no" | "no-network";
 export class DeemixApp {
 	queueOrder: string[];
 	queue: Record<string, any>;
+	// Subpasta de download por item da fila (só vale até fechar o app).
+	folderByUuid: Record<string, string> = {};
 	currentJob: boolean | Downloader | null;
 
 	deezerAvailable?: DeezerAvailable;
@@ -166,7 +168,8 @@ export class DeemixApp {
 		dz: Deezer,
 		url: string[],
 		bitrate: number,
-		retry: boolean = false
+		retry: boolean = false,
+		folder?: string
 	) {
 		if (!dz.loggedIn) throw new NotLoggedIn();
 		if (
@@ -240,6 +243,7 @@ export class DeemixApp {
 			// Save queue status when adding something to the queue
 			fs.mkdirSync(configFolder + "queue", { recursive: true });
 
+			if (folder) this.folderByUuid[downloadObj.uuid] = folder;
 			this.queueOrder.push(downloadObj.uuid);
 			fs.writeFileSync(
 				configFolder + `queue${sep}order.json`,
@@ -317,10 +321,16 @@ export class DeemixApp {
 
 			if (typeof downloadObject === "undefined") return;
 
+			const folder = this.folderByUuid[currentUUID];
 			this.currentJob = new Downloader(
 				dz,
 				downloadObject,
-				this.settings,
+				folder
+					? {
+							...this.settings,
+							downloadLocation: join(this.settings.downloadLocation, folder),
+						}
+					: this.settings,
 				this.listener
 			);
 
