@@ -10,6 +10,7 @@ test("copia a pasta antiga deemix para asc-downloader sem apagá-la", async () =
 	vi.stubEnv("XDG_CONFIG_HOME", base);
 	vi.stubEnv("APPDATA", base);
 	vi.resetModules();
+	await import("./core.js"); // evita o import circular core <-> localpaths
 	const { getConfigFolder } = await import("./localpaths.js");
 
 	const dir = getConfigFolder();
