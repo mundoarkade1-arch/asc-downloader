@@ -39,7 +39,18 @@ export function getConfigFolder() {
 	}
 
 	if (userdata === "") userdata = `${process.cwd()}${sep}config${sep}`;
-	else userdata += `deemix${sep}`;
+	else {
+		const oldDir = `${userdata}deemix${sep}`;
+		userdata += `asc-downloader${sep}`;
+		// Copia (não move) login e configurações da pasta antiga; a antiga fica de backup.
+		if (!fs.existsSync(userdata) && fs.existsSync(oldDir)) {
+			try {
+				fs.cpSync(oldDir, userdata, { recursive: true });
+			} catch {
+				/* sem cópia, o app abre sem login */
+			}
+		}
+	}
 
 	return userdata;
 }
@@ -95,7 +106,7 @@ export function getMusicFolder() {
 	}
 
 	if (musicdata === "") musicdata = `${process.cwd()}${sep}music${sep}`;
-	else musicdata += `deemix Music${sep}`;
+	else musicdata += `ASC Downloader Music${sep}`;
 
 	return musicdata;
 }
