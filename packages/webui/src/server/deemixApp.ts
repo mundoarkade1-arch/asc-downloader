@@ -97,10 +97,22 @@ export class DeemixApp {
 		return this.deezerAvailable;
 	}
 
-	// A verificação de atualização consultava o repositório do projeto original.
-	// Fica desligada até o ASC Downloader ter um repositório próprio de releases.
-	async getLatestVersion(): Promise<string | null> {
-		this.latestVersion = "NotFound";
+	// Lê a versão mais nova no repositório do ASC Downloader (packages/gui/package.json na main).
+	async getLatestVersion(force = false): Promise<string | null> {
+		if (this.latestVersion === null || force) {
+			try {
+				const responseJson = await got
+					.get(
+						`https://raw.githubusercontent.com/mundoarkade1-arch/asc-downloader/main/packages/${GUI_VERSION !== undefined ? "gui" : "webui"}/package.json`
+					)
+					.json();
+				this.latestVersion = JSON.parse(JSON.stringify(responseJson)).version;
+			} catch (e) {
+				logger.error(e);
+				this.latestVersion = "NotFound";
+				return this.latestVersion;
+			}
+		}
 		return this.latestVersion;
 	}
 

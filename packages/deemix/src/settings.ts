@@ -46,6 +46,7 @@ export const DEFAULT_SETTINGS: Settings = {
 	fallbackSearch: false,
 	fallbackISRC: false,
 	logErrors: true,
+	autoCheckForUpdates: true,
 	logSearched: false,
 	overwriteFile: OverwriteOption.DONT_OVERWRITE,
 	createM3U8File: false,
