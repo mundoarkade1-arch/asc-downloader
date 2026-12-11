@@ -3,7 +3,7 @@ name: Build and Publish Electron GUI
 on:
   push:
     tags:
-      - deemix-gui@*
+      - v*
   pull_request:
     branches:
       - main
