@@ -56,7 +56,15 @@ const pt_br = {
 			currentVersion: "Versão atual",
 			currentWebuiVersion: "Versão WebUI atual",
 			versionNotAvailable: "N/A",
-			updateAvailable: `Você está executando a versão mais recente: {version}`,
+			updateAvailable: `Tem versão nova: {version}`,
+			updateNow: "Atualizar agora",
+			updating: "Baixando a atualização. O app vai fechar e abrir de novo sozinho...",
+			updateErrors: {
+				Busy: "Espere os downloads terminarem e tente de novo.",
+				NoUpdate: "Você já está na versão mais nova.",
+				DownloadFailed: "Não consegui baixar a atualização. Tente de novo mais tarde.",
+				NotSupported: "A atualização automática só funciona no app do Windows.",
+			},
 			deemixVersion: "versão do ASC Downloader lib",
 		},
 		titles: {
@@ -241,7 +249,7 @@ const pt_br = {
 		finishGeneratingItems: "{n} itens gerados.",
 		noLovedPlaylist: "Nenhuma playlist de músicas curtidas!",
 		checkingUpdates: "Verificando por atualizações...",
-		updateAvailable: "Uma atualização está disponível!",
+		updateAvailable: "Tem versão nova! Abra \"Sobre\" e clique em Atualizar agora.",
 		wrongSpotifyUsername:
 			"{username} não é um nome de usuário válido do Spotify",
 	},

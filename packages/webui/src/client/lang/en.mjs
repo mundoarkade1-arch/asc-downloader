@@ -58,6 +58,14 @@ const en = {
 			currentGuiVersion: "Current GUI Version",
 			versionNotAvailable: "N/A",
 			updateAvailable: `An update is available: {version}`,
+			updateNow: "Update now",
+			updating: "Downloading the update. The app will close and open again by itself...",
+			updateErrors: {
+				Busy: "Wait for the downloads to finish, then try again.",
+				NoUpdate: "You already have the latest version.",
+				DownloadFailed: "Could not download the update. Try again later.",
+				NotSupported: "Automatic update only works in the Windows app.",
+			},
 			deemixVersion: "ASC Downloader lib version",
 		},
 		titles: {

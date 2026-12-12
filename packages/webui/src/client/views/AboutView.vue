@@ -2,11 +2,26 @@
 import { pinia } from "@/stores";
 import { useAppInfoStore } from "@/stores/appInfo";
 import { useOnline } from "@/use/online";
+import { postToServer } from "@/utils/api-utils";
+import { ref } from "vue";
 import { useI18n } from "vue-i18n";
 
 const appInfo = useAppInfoStore(pinia);
 const { isOnline } = useOnline();
 const { t } = useI18n();
+
+const updateMsg = ref("");
+const updating = ref(false);
+
+async function updateNow() {
+	updating.value = true;
+	updateMsg.value = t("about.updates.updating");
+	const r = await postToServer("updateNow");
+	// Se deu certo o app fecha sozinho; só mostramos algo se não deu.
+	if (r?.result) return;
+	updating.value = false;
+	updateMsg.value = t(`about.updates.updateErrors.${r?.errid || "DownloadFailed"}`);
+}
 </script>
 
 <template>
@@ -32,6 +47,14 @@ const { t } = useI18n();
 				{{ appInfo.guiVersion || t("about.updates.versionNotAvailable") }}
 			</p>
 			<p>{{ t("about.updates.deemixVersion") }}: {{ appInfo.deemixVersion }}</p>
+		</div>
+
+		<div v-if="appInfo.updateAvailable && appInfo.guiVersion" class="flex flex-col items-start gap-2">
+			<p>{{ t("about.updates.updateAvailable", { version: appInfo.latestVersion }) }}</p>
+			<button class="btn btn-primary" :disabled="updating" @click="updateNow">
+				{{ t("about.updates.updateNow") }}
+			</button>
+			<p v-if="updateMsg">{{ updateMsg }}</p>
 		</div>
 
 		<div>

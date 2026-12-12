@@ -8,6 +8,7 @@ import logout from "./logout.js";
 import saveSettings from "./saveSettings.js";
 import retryDownload from "./retryDownload.js";
 import externalAddToQueue from "./externalAddToQueue.js";
+import updateNow from "./updateNow.js";
 
 export default [
 	changeAccount,
@@ -20,4 +21,5 @@ export default [
 	saveSettings,
 	retryDownload,
 	externalAddToQueue,
+	updateNow,
 ];
