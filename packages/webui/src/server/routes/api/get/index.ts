@@ -1,5 +1,7 @@
 import connect from "./connect.js";
 import externalStatus from "./externalStatus.js";
+import externalLibrary from "./externalLibrary.js";
+import externalFile from "./externalFile.js";
 import analyzeLink from "./analyzeLink.js";
 import getHome from "./getHome.js";
 import getCharts from "./getCharts.js";
@@ -42,4 +44,6 @@ export default [
 	spotifyStatus,
 	checkForUpdates,
 	externalStatus,
+	externalLibrary,
+	externalFile,
 ];

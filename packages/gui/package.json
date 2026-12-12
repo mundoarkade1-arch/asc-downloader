@@ -1,6 +1,6 @@
 {
 	"name": "deemix-gui",
-	"version": "0.5.5",
+	"version": "0.5.6",
 	"private": true,
 	"description": "ASC Downloader: app desktop (Electron) que envolve a interface web",
 	"main": "dist/main.js",
