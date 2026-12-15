@@ -247,7 +247,11 @@ export class DeemixApp {
 
 		downloadObjs.forEach((downloadObj) => {
 			// Check if element is already in queue
-			if (Object.keys(this.queue).includes(downloadObj.uuid) && !retry) {
+			// Pedido com pasta (site): o que já terminou entra de novo, para a música chegar nesta pasta.
+			const finished =
+				!!folder &&
+				!["inQueue", "downloading"].includes(this.queue[downloadObj.uuid]?.status);
+			if (Object.keys(this.queue).includes(downloadObj.uuid) && !retry && !finished) {
 				this.listener.send("alreadyInQueue", downloadObj.getEssentialDict());
 				return;
 			}
